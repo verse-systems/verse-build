@@ -1,0 +1,46 @@
+<!--
+    Developer setup — GitHub Packages authentication
+    ─────────────────────────────────────────────────
+    1. Generate a GitHub Personal Access Token (PAT) with the `read:packages` scope.
+       Settings → Developer settings → Personal access tokens → Tokens (classic)
+
+    2. Copy this file to ~/.m2/settings.xml
+       (merge into an existing settings.xml if one already exists there)
+
+    3. Replace YOUR_GITHUB_USERNAME and YOUR_GITHUB_TOKEN with your values.
+
+    This file must never be committed to any repository.
+-->
+<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0
+                              https://maven.apache.org/xsd/settings-1.0.0.xsd">
+
+    <servers>
+        <server>
+            <id>github</id>
+            <username>YOUR_GITHUB_USERNAME</username>
+            <password>YOUR_GITHUB_TOKEN</password>
+        </server>
+    </servers>
+
+    <profiles>
+        <profile>
+            <id>verse</id>
+            <repositories>
+                <repository>
+                    <id>github</id>
+                    <name>GitHub Packages — verse-build</name>
+                    <url>https://maven.pkg.github.com/verse-systems/verse-build</url>
+                    <releases><enabled>true</enabled></releases>
+                    <snapshots><enabled>false</enabled></snapshots>
+                </repository>
+            </repositories>
+        </profile>
+    </profiles>
+
+    <activeProfiles>
+        <activeProfile>verse</activeProfile>
+    </activeProfiles>
+
+</settings>
